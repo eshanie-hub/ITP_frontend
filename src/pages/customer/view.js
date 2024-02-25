@@ -1,6 +1,8 @@
 import React from 'react'
 import Header from '../../component/Header';
-const view = () => {
+
+const View = () => {
+
   return (
     <>
     <div class="col">
@@ -10,6 +12,11 @@ const view = () => {
     <div class="row flex-nowrap">
       <div class="col py-3">
         Customer view
+
+        <button className='btn btn-primary mt-5' type='submit'>
+            <a href="./report"  style={{textDecoration: 'none', color:'white'}}>Report</a>
+      </button>
+
         </div>
     </div>
 </div>
@@ -17,4 +24,6 @@ const view = () => {
   )
 }
 
-export default view
+
+export default View
+

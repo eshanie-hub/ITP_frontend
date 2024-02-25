@@ -1,8 +1,23 @@
 import React from 'react'
 
+import Header from '../../component/Header'
+
 const EditDelivery = () => {
   return (
-    <div>EditDelivery add form details from edititem in inventory</div>
+    <>
+    <div class="col">
+        <Header dashboard={"Delivery Management System"} />
+    </div>
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <div class="col py-3">
+        edit form
+        
+          </div>
+      </div>
+    </div>
+  </>
+
   )
 }
 

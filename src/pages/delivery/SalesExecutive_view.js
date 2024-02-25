@@ -5,12 +5,16 @@ const SalesExecutive_view = () => {
   return (
     <>
       <div class="col">
-          <Header dashboard={"Delievery System"} />
+
+          <Header dashboard={"Delivery Management System"} />
+
       </div>
       <div class="container-fluid">
         <div class="row flex-nowrap">
           <div class="col py-3">
-            Sales_Executive view
+
+            Sales_Executive delievery view
+
             {/* table */}
             </div>
         </div>

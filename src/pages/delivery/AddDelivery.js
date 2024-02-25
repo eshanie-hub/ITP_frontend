@@ -5,7 +5,9 @@ const AddDelivery = () => {
   return (
     <>
     <div class="col">
-        <Header dashboard={"Inventory Management System"} />
+
+        <Header dashboard={"Delivery Management System"} />
+
     </div>
     <div class="container-fluid">
       <div class="row flex-nowrap">
