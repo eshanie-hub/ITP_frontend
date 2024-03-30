@@ -54,7 +54,7 @@ useEffect(() => {
                 {state.empDetails.filter((empDetails) => {
                   return search.toLowerCase()===''
                   ? empDetails
-                  : empDetails.name.toLowerCase().includes(search);
+                  : empDetails.empID.toLowerCase().includes(search);
                 }).map((empDetails, index) => (
                     <tr key={index}>
                     <td>{empDetails.empID}</td>
