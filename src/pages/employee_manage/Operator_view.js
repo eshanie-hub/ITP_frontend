@@ -3,6 +3,7 @@ import Header from '../../component/Header'
 import axios from 'axios'
 
 const Operator_view = () => {
+  const [search, setSearch] = useState("");
   const [state, setState] = useState({
     empDetails: []
 })
@@ -29,7 +30,7 @@ useEffect(() => {
   return (
     <>
       <div class="col">
-          <Header dashboard={"Employee Management System"} />
+          <Header dashboard={"Employee Management System"} setSearch={setSearch}/>
       </div>
       <div class="container-fluid">
         <div class="row flex-nowrap">
@@ -50,7 +51,11 @@ useEffect(() => {
                     </tr>
                 </thead>
                 <tbody>
-                {state.empDetails.map((empDetails, index) => (
+                {state.empDetails.filter((empDetails) => {
+                  return search.toLowerCase()===''
+                  ? empDetails
+                  : empDetails.name.toLowerCase().includes(search);
+                }).map((empDetails, index) => (
                     <tr key={index}>
                     <td>{empDetails.empID}</td>
                     <td>{empDetails.name}</td>
