@@ -10,11 +10,6 @@ const Contact = () => {
   });
   const [errors, setErrors] = useState({});
 
-  const handleChange = (e) => {
-    setState({ ...state, [e.target.name]: e.target.value });
-    setErrors({ ...errors, [e.target.name]: "" });
-  };
-
   const validateForm = () => {
     let errors = {};
 
@@ -38,6 +33,11 @@ const Contact = () => {
 
     setErrors(errors);
     return Object.keys(errors).length === 0;
+  };
+
+  const handleChange = (e) => {
+    setState({ ...state, [e.target.name]: e.target.value });
+    setErrors({ ...errors, [e.target.name]: "" });
   };
 
   const handleSubmit = (e) => {
