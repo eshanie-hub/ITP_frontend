@@ -84,7 +84,7 @@ export const EditItem = () => {
           navigate(-1);
         })
       }
-    }
+      }
       
       useEffect(() => {
         axios.get(`http://localhost:8000/inventory/get/${params.id}`).then((res) => {
