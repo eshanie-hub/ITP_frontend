@@ -10,18 +10,46 @@ const AddPay = () => {
         PaymentId: "",
         Date: "",
         CustomerName: "",
-        Payment: "",
+        Payment: ""
         
       })
+      const [errors, setErrors] = useState({});
+      const [submitting, setSubmitting] = useState(false);
+      
+      const validateValues = (inputValues) => {
+        let errors = {};
+        if (inputValues.OrderNo.length < 4) {
+          errors.OrderNo = "OrderNo is too short";
+        }
+        if (inputValues.PaymentId.length < 1) {
+          errors.PaymentId = "PaymentId is too short";
+        }
+        if (inputValues.Date.length < 1) {
+          errors.Date = "Date is too short";
+        }
+        if (inputValues.CustomerName.length < 1) {
+          errors.CustomerName = "CustomerName is too short";
+        }
+        if (inputValues.Payment.length < 1) {
+          errors.Payment = "Payment is too short";
+        }
+        
+        return errors;
+      };
+      
     
       const handleChange = (e) =>{
-        const {name, value} = e.target;
-    
-        setState({...state,[name]:value})
+        
+        setState({...state,[e.target.name]:e.target.value})
+        setErrors(validateValues(state));
       }
-    
-      const onsubmit = (e) => {
-        e.preventDefault();
+      const handleSubmit = (event) =>{
+        event.preventDefault();
+        setErrors(validateValues(state));
+        setSubmitting(true);
+
+
+        if(Object.keys(errors).length === 0 && submitting){
     
         const 
         {
@@ -47,6 +75,7 @@ const AddPay = () => {
           navigate(-1);
         })
       }
+    }
   return (
     <>
     <div class="col">
@@ -76,6 +105,10 @@ const AddPay = () => {
         value={state.OrderNo}
         onChange={handleChange}
         />
+        {errors.OrderNo && (
+          <div class="text-danger mt-2">
+            OrderNo should have 4 characters
+          </div>)}
     </div>
     <div class="col-6">
     <label class="form-label">PaymentId</label>
@@ -87,6 +120,11 @@ const AddPay = () => {
         value={state.PaymentId}
         onChange={handleChange}
         />
+        {errors.PaymentId && (
+          <div class="text-danger mt-2">
+            PaymentId can't be null
+          </div>
+          )}
     </div>
   </div>
   <div class="row mt-4">
@@ -100,6 +138,11 @@ const AddPay = () => {
         value={state. Date}
         onChange={handleChange}
         />
+    {errors.Date && (
+          <div class="text-danger mt-2">
+            Date can't be null
+          </div>
+          )}     
     </div>
     <div class="col">
     <label class="form-label">CustomerName</label>
@@ -111,6 +154,11 @@ const AddPay = () => {
         value={state.CustomerName}
         onChange={handleChange}
         />
+        {errors.CustomerName && (
+          <div class="text-danger mt-2">
+            CustomerName can't be null
+          </div>
+          )}
     </div>
     <div class="col">
     <label class="form-label"> Payment</label>
@@ -122,6 +170,11 @@ const AddPay = () => {
         value={state.Payment}
         onChange={handleChange}
         />
+        {errors.Payment && (
+          <div class="text-danger mt-2">
+            Payment can't be null
+          </div>
+          )}
     </div>
    
 
@@ -129,6 +182,7 @@ const AddPay = () => {
          Save
       </button>
 </div>
+
             </div>
         </div>
     </div>

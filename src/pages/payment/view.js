@@ -3,9 +3,10 @@ import Header from '../../component/Header';
 import axios from 'axios'
 
 const View = () => {
+  const [search, setSearch] = useState("");
   const [state, setState] = useState({
     payment: []
-})
+  })
 
 useEffect(() => {
     axios.get("http://localhost:8000/payment/").then(res =>{
@@ -29,7 +30,7 @@ useEffect(() => {
   return (
     <>
       <div class="col">
-          <Header dashboard={"Customer Payment History System"} />
+          <Header dashboard={"Customer Payment History System"} setSearch={setSearch} />
       </div>
       <div class="container-fluid">
         <div class="row flex-nowrap">
@@ -43,19 +44,27 @@ useEffect(() => {
                     <th scope="col">Date</th>
                     <th scope="col">Customer Name</th>
                     <th scope="col">Payment</th>
-                    <th scope="col">Status </th>
+                    
                     
                     </tr>
                 </thead>
                 <tbody>
-                {state.payment.map((payment, index) => (
+                {state.payment.filter((payment) => {
+                  return search.toLowerCase()===''
+                  ? payment
+                  : payment.CustomerName.toLowerCase().includes(search);
+                })
+                
+                
+                
+                .map((payment, index) => (
                     <tr key={index}>
                     <td>{payment.OrderNo}</td>
                     <td>{payment.PaymentId}</td>
                     <td>{payment.Date}</td>
                     <td>{payment.CustomerName}</td>
                     <td>{payment.Payment}</td>
-                    <td>{payment.Status}</td>
+                
                     <td>
                     <div class="d-grid gap-2">
                     <button type="button" class="btn btn-success btn-sm">
