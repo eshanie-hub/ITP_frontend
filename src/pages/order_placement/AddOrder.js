@@ -15,16 +15,51 @@ const AddOrder = () => {
       date:"",
       orderStatus:""
       })
+
+      const [errors, setErrors] = useState({});
+      const [submitting, setSubmitting] = useState(false);
+    
+      const validateValues = (inputValues) => {
+        let errors = {};
+        if (inputValues.customerName.length < 4) {
+          errors.customerName = "customerName is too short";
+        }
+        if (inputValues.distributorName.length < 1) {
+          errors.distributorName = "distributorName is too short";
+        }
+        if (inputValues.products.length < 1) {
+          errors.products = "products is too short";
+        }
+        if (inputValues.orderNo.length < 1) {
+          errors.orderNo = "orderNo is too short";
+        }
+        if (inputValues.orderType.length < 1) {
+          errors.orderType = "orderType is too short";
+        }
+        if (inputValues.amount.length < 1) {
+          errors.amount = "amount is too short";
+        }
+        if (inputValues.date.length < 1) {
+          errors.date = "date is too short";
+        }
+        if (inputValues.orderStatus.length < 1) {
+          errors.orderStatus = "orderStatus is too short";
+        }
+        return errors;
+      };
+
     
       const handleChange = (e) =>{
-        const {name, value} = e.target;
-    
-        setState({...state,[name]:value})
+        setState({ ...state, [e.target.name]: e.target.value });
+        setErrors(validateValues(state));
       }
     
-      const onsubmit = (e) => {
+      const handleSubmit = (e) => {
         e.preventDefault();
+        setErrors(validateValues(state));
+        setSubmitting(true);
     
+        if(Object.keys(errors).length === 0 && submitting){
         const 
         {
           customerName,
@@ -55,6 +90,7 @@ const AddOrder = () => {
           navigate(-1);
         })
       }
+    }
 
   return (
     <>
@@ -85,6 +121,10 @@ const AddOrder = () => {
         value={state.customerName}
         onChange={handleChange}
         />
+        {errors.customerName && (
+          <div class="text-danger mt-2">
+            customerName should have 4 characters
+          </div>)}
     </div>
     <div class="col-6">
     <label class="form-label">DistributorName</label>
@@ -96,6 +136,10 @@ const AddOrder = () => {
         value={state.distributorName}
         onChange={handleChange}
         />
+        {errors.distributorName && (
+          <div class="text-danger mt-2">
+            distributorName should have 4 characters
+          </div>)}
     </div>
   </div>
   <div class="row mt-4">
@@ -109,6 +153,11 @@ const AddOrder = () => {
         value={state.products}
         onChange={handleChange}
         />
+        {errors.products && (
+          <div class="text-danger mt-2">
+            products can't be null
+          </div>
+          )}
     </div>
     <div class="col">
     <label class="form-label">OrderNo</label>
@@ -120,6 +169,11 @@ const AddOrder = () => {
         value={state.orderNo}
         onChange={handleChange}
         />
+        {errors.orderNo && (
+          <div class="text-danger mt-2">
+            orderNo can't be null
+          </div>
+          )}
     </div>
     <div class="col">
     <label class="form-label">OrderType</label>
@@ -131,6 +185,11 @@ const AddOrder = () => {
         value={state.orderType}
         onChange={handleChange}
         />
+        {errors.orderType && (
+          <div class="text-danger mt-2">
+            OrderType can't be null
+          </div>
+          )}
     </div>
     <div class="col">
     <label class="form-label">Amount</label>
@@ -142,6 +201,12 @@ const AddOrder = () => {
         value={state.amount}
         onChange={handleChange}
         />
+        {errors.amount && (
+          <div class="text-danger mt-2">
+            amount can't be null
+          </div>
+          )}
+
     </div>
     <div class="col">
     <label class="form-label">Date</label>
@@ -153,6 +218,11 @@ const AddOrder = () => {
         value={state.date}
         onChange={handleChange}
         />
+        {errors.date && (
+          <div class="text-danger mt-2">
+            date can't be null
+          </div>
+          )}
     </div>
 
     <div class="col">
@@ -165,10 +235,15 @@ const AddOrder = () => {
         value={state.orderStatus}
         onChange={handleChange}
         />
+        {errors.orderStatus && (
+          <div class="text-danger mt-2">
+            orderStatus can't be null
+          </div>
+          )}
     </div>
 
 
-  <button className='btn btn-success mt-5' type='submit' onClick={onsubmit}>
+  <button className='btn btn-success mt-5' type='submit' onClick={handleSubmit}>
          Save
       </button>
 </div>
