@@ -7,6 +7,20 @@ const Assistant_view = () => {
         inventory: []
     })
 
+    const message = state.inventory.map((data, index) => {
+      if(data.stockCount < data.reorderPoint ){ 
+        return (
+          <div class="alert alert-danger mb-5" role="alert">
+            <span>item name:<b>{(index ? ', ' : '') + data.itemName}</b>is stockcount is low!</span>
+          </div>
+        )
+        
+      }
+      return null;
+    })
+
+    
+
     useEffect(() => {
         axios.get("http://localhost:8000/inventory/").then(res =>{
             if(res.data){
@@ -16,7 +30,6 @@ const Assistant_view = () => {
             }
           })
         }, [state]);
-      
       
         const onDelete = (id) => {
           axios.delete(`http://localhost:8000/inventory/delete/${id}`)
@@ -37,6 +50,10 @@ const Assistant_view = () => {
       <div class="container-fluid pt-5">
         <div class="row flex-nowrap">
           <div class="col py-3">
+          
+          {message}
+            
+            
 
             {/* details */}
             <table class="table table-striped">

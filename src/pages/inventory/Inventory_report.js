@@ -1,28 +1,24 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from '../../component/Header';
 import {  PieChart, Pie} from 'recharts';
-
-const data01 = [
-  { name: 'Group A', value: 400 },
-  { name: 'Group B', value: 300 },
-  { name: 'Group C', value: 300 },
-  { name: 'Group D', value: 200 },
-];
-const data02 = [
-  { name: 'A1', value: 100 },
-  { name: 'A2', value: 300 },
-  { name: 'B1', value: 100 },
-  { name: 'B2', value: 80 },
-  { name: 'B3', value: 40 },
-  { name: 'B4', value: 30 },
-  { name: 'B5', value: 50 },
-  { name: 'C1', value: 100 },
-  { name: 'C2', value: 200 },
-  { name: 'D1', value: 150 },
-  { name: 'D2', value: 50 },
-];
+import axios from 'axios';
+import { BarChart, Bar, Rectangle, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const Inventory_report = () => {
+  const [state, setState] = useState({
+    inventory: []
+  })
+  useEffect(() => {
+    axios.get("http://localhost:8000/inventory/").then(res =>{
+        if(res.data){
+          setState({
+            inventory:res.data
+          })
+        }
+    })
+}, [state]);
+
+
   return (
     <>
     <div class="col">
@@ -31,10 +27,31 @@ const Inventory_report = () => {
     <div class="container-fluid">
       <div class="row flex-nowrap">
         <div class="col py-3">
-        <PieChart width={400} height={400}>
-          <Pie data={data01} dataKey="value" cx="50%" cy="50%" outerRadius={60} fill="#8884d8" />
-          <Pie data={data02} dataKey="value" cx="50%" cy="50%" innerRadius={70} outerRadius={90} fill="#82ca9d" label />
-        </PieChart>
+        
+        
+        {state.inventory && state.inventory.length > 0 && (
+          <div>
+            <BarChart
+          width={500}
+          height={300}
+          data={state.inventory}
+        >
+          <CartesianGrid strokeDasharray="3 3" />
+          <XAxis dataKey="itemName" />
+          <YAxis />
+          <Tooltip />
+          <Legend />
+          <Bar dataKey="stockCount" fill="#8884d8" activeBar={<Rectangle fill="pink" stroke="blue" />} />
+          <Bar dataKey="reorderPoint" fill="#82ca9d" activeBar={<Rectangle fill="gold" stroke="purple" />} />
+        </BarChart>
+      </div>
+        )}
+         
+          
+          
+      
+        
+      
             <button className='btn btn-primary mt-5' type='submit'>
             <a href="./ManagingDirector_view"  style={{textDecoration: 'none', color:'white'}}>Back</a>
             </button>

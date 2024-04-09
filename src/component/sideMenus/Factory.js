@@ -9,17 +9,17 @@ const Factory = () => {
         </a>
         <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start text-black" id="menu">
             <li class="nav-item mb-3">
-                <a href="../../pages/inventory/Factory_view" class="nav-link align-middle px-0 text-black ">
+                <a href="../../../pages/inventory/Factory_view" class="nav-link align-middle px-0 text-black ">
                     <span class="">Inventory Management System</span>
                 </a>
             </li>
             <li class="nav-item mb-3">
-                <a href="../../pages/order_placement/view" class="nav-link align-middle px-0 text-black">
+                <a href="../../../pages/order_placement/view" class="nav-link align-middle px-0 text-black">
                     <span class="">Order Placement System</span>
                 </a>
             </li>
             <li class="nav-item mb-3">
-                <a href="../../pages/delivery/FactoryDelivery_view" class="nav-link align-middle px-0 text-black">
+                <a href="../../../pages/delivery/FactoryDelivery_view" class="nav-link align-middle px-0 text-black">
                     <span class="">Delievery Schedule System</span>
                 </a>
             </li>

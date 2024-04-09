@@ -9,17 +9,17 @@ const Assistant = () => {
         </a>
         <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start text-black" id="menu">
             <li class="nav-item mb-3">
-                <a href="../../pages/payment/Assistant" class="nav-link align-middle px-0 text-black ">
+                <a href="../../../pages/payment/Assistant" class="nav-link align-middle px-0 text-black ">
                     <span class="">Customer Payment History System</span>
                 </a>
             </li>
             <li class="nav-item mb-3">
-                <a href="../../pages/distributor/Assistant_view" class="nav-link align-middle px-0 text-black">
+                <a href="../../../pages/distributor/Assistant_view" class="nav-link align-middle px-0 text-black">
                     <span class="">Distributor Management System</span>
                 </a>
             </li>
             <li class="nav-item mb-3">
-                <a href="../../pages/inventory/assistant_view" class="nav-link align-middle px-0 text-black">
+                <a href="../../../pages/inventory/assistant_view" class="nav-link align-middle px-0 text-black">
                     <span class="">Inventory System</span>
                 </a>
             </li>
