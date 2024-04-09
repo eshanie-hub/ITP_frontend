@@ -16,12 +16,14 @@ useEffect(() => {
         }
       })
     }, [state]);
+    const [search, setSearch] = useState("");
+        // console.log(search);
   
   
   return (
     <>
       <div class="col">
-          <Header dashboard={"Order Placement System"} />
+          <Header dashboard={"Order Placement System"}setSearch={setSearch} />
       </div>
       <div class="container-fluid">
         <div class="row flex-nowrap">
@@ -41,7 +43,12 @@ useEffect(() => {
                     </tr>
                 </thead>
                 <tbody>
-                {state.order_placement.map((order_placement, index) => (
+                {state.order_placement.filter((order_placement) => {
+                  return search.toLowerCase()===''
+                  ? order_placement
+                  : order_placement.customerName.toLowerCase().includes(search);
+                })
+                .map((order_placement, index) => (
                     <tr key={index}>
                     <td>{order_placement.customerName}</td>
                     <td>{order_placement.distributorName}</td>

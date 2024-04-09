@@ -1,14 +1,12 @@
-
 import React, { useEffect, useState } from "react";
 import Header from "../../component/Header";
 import axios from "axios";
 
-
 const View = () => {
+  const [search, setSearch] = useState("");
   const [state, setState] = useState({
     customercare: [],
   });
-
 
   useEffect(() => {
     axios.get("http://localhost:8000/customercare/").then((res) => {
@@ -19,10 +17,9 @@ const View = () => {
       }
     });
   }, [state]);
-  
+
   const formatMessage = (message) => {
     const words = message.split(" ");
-
 
     if (words.length <= 3) {
       return message;
@@ -43,7 +40,7 @@ const View = () => {
   return (
     <>
       <div class="col">
-        <Header dashboard={"Customer Care System"} />
+        <Header dashboard={"Customer Care System"} setSearch={setSearch} />
       </div>
       <div class="container-fluid">
         <div class="row flex-nowrap">
@@ -61,35 +58,41 @@ const View = () => {
                 </tr>
               </thead>
               <tbody>
-                {state.customercare.map((customercare, index) => (
-                  <tr key={index}>
-                    <td>{customercare.name}</td>
-                    <td>{customercare.date}</td>
-                    <td>{customercare.type}</td>
-                    <td>{customercare.mail}</td>
-                    <td>{formatMessage(customercare.message)}</td>
-                    <td>{customercare.status}</td>
-                    <td>
-                      <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-success btn-sm">
-                          <a
-                            href={`/pages/customer/edit/${customercare._id}`}
-                            style={{ textDecoration: "none", color: "white" }}
+                {state.customercare
+                  .filter((customercare) => {
+                    return search.toLowerCase() === ""
+                      ? customercare
+                      : customercare.name.toLowerCase().includes(search);
+                  })
+                  .map((customercare, index) => (
+                    <tr key={index}>
+                      <td>{customercare.name}</td>
+                      <td>{customercare.date}</td>
+                      <td>{customercare.type}</td>
+                      <td>{customercare.mail}</td>
+                      <td>{formatMessage(customercare.message)}</td>
+                      <td>{customercare.status}</td>
+                      <td>
+                        <div class="d-grid gap-2">
+                          <button type="button" class="btn btn-success btn-sm">
+                            <a
+                              href={`/pages/customer/edit/${customercare._id}`}
+                              style={{ textDecoration: "none", color: "white" }}
+                            >
+                              update
+                            </a>
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-danger btn-sm"
+                            onClick={() => onDelete(customercare._id)}
                           >
-                            update
-                          </a>
-                        </button>
-                        <button
-                          type="button"
-                          class="btn btn-danger btn-sm"
-                          onClick={() => onDelete(customercare._id)}
-                        >
-                          Delete
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
               </tbody>
             </table>
             <button className="btn btn-primary mt-5" type="submit">
@@ -107,6 +110,4 @@ const View = () => {
   );
 };
 
-
 export default View;
-

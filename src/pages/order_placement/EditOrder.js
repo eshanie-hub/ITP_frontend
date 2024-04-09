@@ -16,16 +16,50 @@ const EditOrder = () => {
       date: "",
       orderStatus: "",
       })
+      const [errors, setErrors] = useState({});
+      const [submitting, setSubmitting] = useState(false);
+
+      const validateValues = (inputValues) => {
+        let errors = {};
+        if (inputValues.customerName.length < 4) {
+          errors.customerName = "customerName is too short";
+        }
+        if (inputValues.distributorName.length < 1) {
+          errors.distributorName = "distributorName is too short";
+        }
+        if (inputValues.products.length < 1) {
+          errors.products = "products is too short";
+        }
+        if (inputValues.orderNo.length < 1) {
+          errors.orderNo = "orderNo is too short";
+        }
+        if (inputValues.orderType.length < 1) {
+          errors.orderType = "orderType is too short";
+        }
+        if (inputValues.amount.length < 1) {
+          errors.amount = "amount is required";
+        }
+        if (inputValues.date.length < 1) {
+          errors.date = "date is required";
+        }
+        if (inputValues.orderStatus.length < 1) {
+          errors.orderStatus = "orderStatus is required";
+        }
+        return errors;
+      };
     
       const handleChange = (e) =>{
         const {name, value} = e.target;
     
         setState({...state,[name]:value})
+        setErrors(validateValues(state));
       }
     
       const onsubmit = (e) => {
         e.preventDefault();
-    
+        setErrors(validateValues(state));
+        setSubmitting(true);
+        if(Object.keys(errors).length === 0 && submitting){
         const 
         {
           customerName,
@@ -57,6 +91,8 @@ const EditOrder = () => {
           alert("Data submited successfully");
           navigate(-1);
         })
+      }
+        
       }
       
       useEffect(() => {
@@ -102,6 +138,10 @@ const EditOrder = () => {
         value={state.customerName}
         onChange={handleChange}
         />
+        {errors.customerName && (
+          <div class="text-danger mt-2">
+            customerName should have 4 characters
+          </div>)}
     </div>
     <div class="col-6">
     <label class="form-label">distributorName</label>
@@ -113,6 +153,10 @@ const EditOrder = () => {
         value={state.distributorName}
         onChange={handleChange}
         />
+        {errors.distributorName && (
+          <div class="text-danger mt-2">
+            distributorName should have 4 characters
+          </div>)}
     </div>
   </div>
   <div class="row mt-4">
@@ -126,6 +170,10 @@ const EditOrder = () => {
         value={state.products}
         onChange={handleChange}
         />
+        {errors.preventDefault && (
+          <div class="text-danger mt-2">
+            products should have 4 characters
+          </div>)}
     </div>
     <div class="col">
     <label class="form-label">orderNo</label>
@@ -137,6 +185,10 @@ const EditOrder = () => {
         value={state.orderNo}
         onChange={handleChange}
         />
+        {errors.orderNo && (
+          <div class="text-danger mt-2">
+            orderNo should have 4 characters
+          </div>)}
     </div>
     <div class="col">
     <label class="form-label">orderType</label>
@@ -148,6 +200,10 @@ const EditOrder = () => {
         value={state.orderType}
         onChange={handleChange}
         />
+        {errors.orderType && (
+          <div class="text-danger mt-2">
+            orderType should have 4 characters
+          </div>)}
     </div>
    
     <div class="col">
@@ -160,6 +216,10 @@ const EditOrder = () => {
         value={state.amount}
         onChange={handleChange}
         />
+        {errors.amount && (
+          <div class="text-danger mt-2">
+            amount should have 4 characters
+          </div>)}
     </div>
     <div class="col">
     <label class="form-label">date</label>
@@ -171,6 +231,10 @@ const EditOrder = () => {
         value={state.date}
         onChange={handleChange}
         />
+        {errors.date && (
+          <div class="text-danger mt-2">
+            date should have 4 characters
+          </div>)}
     </div>
     <div class="col">
     <label class="form-label">orderStatus</label>
@@ -182,6 +246,10 @@ const EditOrder = () => {
         value={state.orderStatus}
         onChange={handleChange}
         />
+        {errors.orderStatus && (
+          <div class="text-danger mt-2">
+            orderStatus should have 4 characters
+          </div>)}
     </div>
 
 

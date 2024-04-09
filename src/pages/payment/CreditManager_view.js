@@ -1,6 +1,9 @@
 import React from 'react'
 import View from './view'
+
 const CreditManager_view = () => {
+  
+  
   return (
     <div>
         <View />

@@ -23,7 +23,7 @@ const Header = ({dashboard, setSearch}) => {
 
               <div class="d-flex gap-3">
               <div class="input-group">
-              <input type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="button-addon2"  onChange={(e) => setSearch(e.target.value)}/>
+              <input type="text" class="form-control" placeholder="Search" aria-label="Search" aria-describedby="button-addon2"  onChange={(e) => setSearch(e.target.value.toLowerCase())}/>
               <button class="btn btn-outline-secondary" type="button" id="button-addon2">Search</button>
               </div>
                 <button class="btn btn-outline-success" type="submit"  onClick={logout}>Logout</button>

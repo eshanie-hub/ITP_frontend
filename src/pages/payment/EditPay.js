@@ -4,7 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import Header from '../../component/Header';
 
 
-const EditPay = () => {
+export const EditPay = () => {
   const params = useParams();
     const navigate = useNavigate();
     const [state, setState] = useState({
@@ -12,26 +12,49 @@ const EditPay = () => {
       PaymentId: "",
       Date: "",
       CustomerName: "",
-      Payment: "",
+      Payment: ""
         
       })
-    
+    const [errors, setErrors]=useState({});
+    const[submitting, setSubmitting]=useState(false);
+
+    const validateValues=(inputValues)=>{
+      let errors={};
+      if (inputValues.OrderNo.length<4) {
+        errors.OrderNo="orderNo is too short";
+      }
+       if (inputValues.PaymentId.length<1) {
+          errors.PaymentId="PaymentId is too short";
+        }
+        if (inputValues.Date.length<1) {
+          errors.Date="Date is too short";
+        }
+        if (inputValues.CustomerName.length<1) {
+          errors.CustomerName="CustomerName is too short";
+        }
+        if (inputValues.Payment.length<1) {
+          errors.Payment="Payment is too short";
+        }
+        return errors;
+    };
       const handleChange = (e) =>{
-        const {name, value} = e.target;
-    
-        setState({...state,[name]:value})
+       setState({...state,[e.target.name]:e.target.value});
+      setErrors(validateValues(state));
       }
     
-      const onsubmit = (e) => {
-        e.preventDefault();
-    
-        const 
+      const handleSubmit=(event)=>{
+        event.preventDefault();
+        setErrors(validateValues(state));
+        setSubmitting(true);
+
+        if(Object.keys(errors).length===0 && submitting){
+          const 
         {
             OrderNo, 
             PaymentId, 
             Date,
             CustomerName,
-            Payment,
+            Payment
             
         } = state;
     
@@ -40,10 +63,11 @@ const EditPay = () => {
           PaymentId: PaymentId,
           Date: Date,
           CustomerName: CustomerName,
-          Payment: Payment,
+          Payment: Payment
             
         }
-        
+      
+      
         
     
         axios.put(`http://localhost:8000/payment/update/${params.id}`, data)
@@ -52,7 +76,7 @@ const EditPay = () => {
           navigate(-1);
         })
       }
-      
+    }
       useEffect(() => {
         axios.get(`http://localhost:8000/payment/get/${params.id}`).then((res) => {
           if(res.data){
@@ -62,15 +86,14 @@ const EditPay = () => {
               Date: res.data.Date,
               CustomerName: res.data.CustomerName,
               Payment: res.data.Payment,
-              
-            })
+              })
             
           }
         })
       },[params.id]);
+
   return (
     <>
-
     <div class="col">
         <Header dashboard={"Payment history Management System"} />
     </div>
@@ -97,6 +120,10 @@ const EditPay = () => {
         value={state.OrderNo}
         onChange={handleChange}
         />
+        {errors.OrderNo && (
+          <div class="text-danger mt-2">
+            OrderNo should have 4 characters
+       </div> )}
     </div>
     <div class="col-6">
     <label class="form-label">PaymentId</label>
@@ -108,6 +135,10 @@ const EditPay = () => {
         value={state.PaymentId}
         onChange={handleChange}
         />
+        {errors.PaymentId && (
+          <div class="text-danger mt-2">
+            PaymentId should have 4 characters
+       </div> )}
     </div>
   </div>
   <div class="row mt-4">
@@ -121,7 +152,13 @@ const EditPay = () => {
         value={state.Date}
         onChange={handleChange}
         />
+        {errors.Date && (
+          <div class="text-danger mt-2">
+            Date can't be null
+       </div> )}
     </div>
+    </div>
+    <div class="row mt-4">
     <div class="col">
     <label class="form-label">CustomerName</label>
         <input 
@@ -132,6 +169,10 @@ const EditPay = () => {
         value={state.CustomerName}
         onChange={handleChange}
         />
+        {errors.CustomerName && (
+          <div class="text-danger mt-2">
+            CustomerName can't be null
+       </div> )}
     </div>
     <div class="col">
     <label class="form-label">Payment</label>
@@ -143,9 +184,13 @@ const EditPay = () => {
         value={state.Payment}
         onChange={handleChange}
         />
+         {errors.Payment && (
+          <div class="text-danger mt-2">
+            Payment can't be null
+       </div> )}
     </div>
     
-  <button className='btn btn-success mt-5' type='submit' onClick={onsubmit}>
+  <button className='btn btn-success mt-5' type='submit' onClick={handleSubmit}>
          Save
       </button>
 </div>
@@ -154,8 +199,7 @@ const EditPay = () => {
       </div>
     </div>
   </>
-
   )
 }
 
-export default EditPay
+export default EditPay;
