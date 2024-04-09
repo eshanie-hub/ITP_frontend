@@ -7,6 +7,7 @@ const Assistant_view = () => {
         inventory: []
     })
 
+    //message
     const message = state.inventory.map((data, index) => {
       if(data.stockCount < data.reorderPoint ){ 
         return (
